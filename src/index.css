@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "flowbite";
+
+.row{
+    @apply flex flex-wrap my-6;
+}
+.container{
+    @apply mx-auto w-[90%]
+}
+.btn{
+    @apply rounded-lg text-white bg-green-600 px-2 py-2 w-full
+}
+.product:hover
+{
+    box-shadow: var(--shadow);
+    border: solid 1px var(--main-color);
+}
+.product .btn 
+{
+    transition: transform 1s , opacity 1s;
+    transform: translateY(100%);
+    opacity: 0;
+}
+.product:hover .btn 
+{
+    opacity: 1;
+    transform: translateY(0%);
+
+}
+.mainImg{
+    height: 400px;
+}
+.secondImg{
+    height: 200px;
+}
+.product-swiper {
+  height: 450px;
+}
