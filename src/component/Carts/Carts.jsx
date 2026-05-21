@@ -41,17 +41,17 @@ export default function Carts() {
       </Helmet>
 
 
-      <div className='flex flex-wrap justify-between'>
+      <div className='flex flex-wrap justify-between ps-3 '>
 
 
-        <div className='my-12 w-8/12'>
+        <div className='my-12 w-8/12 px-3'>
 
           {product?.products?.length > 0 ? (
 
             <>
               <div className="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default my-5">
 
-                <table className="w-10/12 mx-auto text-sm text-left rtl:text-right text-body">
+                <table className="w-full mx-auto text-sm text-left rtl:text-right text-body">
 
                   <thead className="text-sm text-body bg-neutral-secondary-medium border-b border-default-medium">
                     <tr>
@@ -171,7 +171,7 @@ export default function Carts() {
           )}
 
         </div>
-        <div className='my-12 w-4/12'>
+        <div className='my-12 w-2.5/12 mx-auto'>
           <div className="w-full max-w-sm bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs">
             <a className='text-3xl flex text-green-600 justify-center text-center' href="#">
               Shopping Cart

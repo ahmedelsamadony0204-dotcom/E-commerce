@@ -6,7 +6,7 @@ export default function Layout() {
     <div>
       <Navbar/>
       <Outlet></Outlet>
-      footer
+      
     </div>
   )
 }
