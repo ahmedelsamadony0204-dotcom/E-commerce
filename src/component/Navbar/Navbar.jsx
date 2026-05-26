@@ -3,56 +3,90 @@ import img from "../../assets/img/freshcart-logo.jpg"
 import { NavLink, useNavigate } from "react-router-dom"
 import { userContext } from '../../context/userContext'
 import { CartContext } from '../../context/cartContext'
-import {Helmet} from "react-helmet";
-export default function Navbar() {
-  let{getProductToCart}=useContext(CartContext)
-  let{cartNumber}=useContext(CartContext)
-  let{isLogin,setLogin}=useContext(userContext)
-  let navigate=useNavigate()
 
-  function logOut(){
+export default function Navbar() {
+
+  let { getProductToCart, cartNumber } = useContext(CartContext)
+  let { isLogin, setLogin } = useContext(userContext)
+
+  let navigate = useNavigate()
+
+  function logOut() {
     localStorage.removeItem("userToken")
     setLogin(null)
     navigate("/login")
-
-
-   
-
   }
-async function getProduct(){
+
+  async function getProduct() {
     await getProductToCart()
   }
-  useEffect(()=>{
+
+  useEffect(() => {
     getProduct()
-  })
+  }, [])
 
   return (
-    <nav className='bg-slate-300'>
-      <div className='flex flex-col lg:flex-row justify-between'>
-          
-        
-        <ul className='flex flex-col lg:flex-row  '>
-          <img src={img} width={50} />
-          {isLogin?<>
-          <li className='px-2 py-2'><NavLink to={""}>Home</NavLink></li>
-          <li className='px-2 py-2'><NavLink to={"/brands"}>Brands</NavLink></li>
-          <li className='px-2 py-2'><NavLink to={"/carts"}>Carts<span className="bg-red-600  mb-3 text-warning text-xs font-medium px-1.5 py-0.5 rounded">{cartNumber}</span></NavLink></li>
-          </>:null}
-          
-            
-        </ul>
+    <nav className='bg-slate-200 shadow-md py-3 px-4'>
 
-        <ul className='flex flex-col lg:flex-row'>
-          {!isLogin?<> <li className='px-2 py-2'><NavLink to={"/Login"}>Login</NavLink></li>
-          <li className='px-2 py-2'><NavLink to={"/Register"}>Register</NavLink></li>
-          <li className='px-2 py-2'>
-            <i className='fab fa-facebook'></i>
-            <i className='fab fa-youtube'></i>
-            <i className='fab fa-instagram'></i>
-          </li></>: <li className='py-2'><button className='cursor-pointer' onClick={()=>{logOut()}}>logOut</button></li>}
-         
-         
-        </ul>
+      <div className='flex flex-col lg:flex-row items-center justify-between gap-4'>
+
+        <div className='flex flex-col lg:flex-row items-center gap-4'>
+
+          <img src={img} alt='logo' className='w-12 rounded-full' />
+
+          {isLogin ? (
+            <ul className='flex flex-col lg:flex-row items-center gap-4'>
+
+              <li>
+                <NavLink to={""}>Home</NavLink>
+              </li>
+
+              <li>
+                <NavLink to={"/brands"}>Brands</NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to={"/carts"}
+                  className='flex items-center gap-1'
+                >
+                  Carts
+
+                  <span className='bg-red-600 text-white text-xs px-2 py-1 rounded-full'>
+                    {cartNumber}
+                  </span>
+                </NavLink>
+              </li>
+
+            </ul>
+          ) : null}
+
+        </div>
+
+        <div className='flex flex-col lg:flex-row items-center gap-4'>
+
+          {!isLogin ? (
+            <>
+              <NavLink to={"/login"}>Login</NavLink>
+
+              <NavLink to={"/register"}>Register</NavLink>
+
+              <div className='flex items-center gap-3 text-lg'>
+                <i className='fab fa-facebook'></i>
+                <i className='fab fa-youtube'></i>
+                <i className='fab fa-instagram'></i>
+              </div>
+            </>
+          ) : (
+            <button
+              onClick={logOut}
+              className='bg-green-600 text-white px-4 py-2 rounded-lg'
+            >
+              Logout
+            </button>
+          )}
+
+        </div>
 
       </div>
 

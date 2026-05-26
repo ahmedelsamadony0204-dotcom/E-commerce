@@ -4,7 +4,7 @@ import axios from 'axios'
 import Category from '../Category/Category'
 import { CartContext } from '../../context/cartContext'
 import { toast } from 'react-hot-toast'
-import ProductSlider from "../ProductSlider/ProductSlider";  
+import ProductSlider from "../ProductSlider/ProductSlider";
 
 export default function ProductDetails() {
   let { id } = useParams()
@@ -38,7 +38,7 @@ export default function ProductDetails() {
 
       })
 
-      .catch((error)=>{
+      .catch((error) => {
         console.log(error)
       })
 
@@ -51,25 +51,47 @@ export default function ProductDetails() {
   return (
     <>
       <div className='container'>
-        <div className='row justify-between items-center'>
-          <div className='w-1/4 my-1'>
+
+        <div className='flex flex-col md:flex-row justify-between items-center my-2 md:my-6 gap-2 md:gap-6'>
+
+          <div className='md:w-1/4 mt-4 md:mt-10'>
             <ProductSlider items={details?.images} />
           </div>
-          <div className='w-3/4 flex flex-col items-center'>
-            <h1 className='text-slate-400'>{details?.title}</h1>
-            <p>{details?.description}</p>
+
+          <div className='w-full md:w-3/4 flex flex-col items-center'>
+
+            <h1 className='text-slate-400'>
+              {details?.title}
+            </h1>
+
+            <p>
+              {details?.description}
+            </p>
+
             <div>
+
               <p>{details?.category?.name}</p>
+
               <div className='flex justify-between'>
                 <span>{details?.price}</span>
-                <span>{details?.ratingsQuantity}<i className='fas fa-star text-yellow-500' ></i></span>
+
+                <span>
+                  {details?.ratingsQuantity}
+                  <i className='fas fa-star text-yellow-500'></i>
+                </span>
+
               </div>
 
             </div>
-            <button onClick={() => {addProductItem(details.id) }} className=' bg-green-600 w-full rounded btn cursor-pointer'>Add to Cart</button>
+
+            <button
+              onClick={() => addProductItem(details.id)}
+              className='bg-green-600 w-full rounded btn cursor-pointer'
+            >
+              Add to Cart
+            </button>
 
           </div>
-
 
         </div>
 

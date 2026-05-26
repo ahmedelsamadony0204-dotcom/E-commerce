@@ -14,8 +14,8 @@ export default function MainSlider({ items }) {
 
         <div className="flex flex-row">
             <div className="w-1/3">
-                <img src={img1} className="w-full secondImg" />
-                <img src={img2} className="w-full secondImg" />
+                <img src={img1} className="w-full h-[100px] md:h-[150px] lg:h-[200px] object-cover rounded-lg" />
+                <img src={img2} className="w-full h-[100px] md:h-[150px] lg:h-[200px] object-cover rounded-lg" />
 
             </div>
             <div className="w-2/3">
@@ -27,8 +27,8 @@ export default function MainSlider({ items }) {
                     slidesPerView={1}
                 >
 
-                    <SwiperSlide><img src={img3} className="w-full mainImg" /></SwiperSlide>
-                    <SwiperSlide><img src={img4} className="w-full mainImg" /></SwiperSlide>
+                    <SwiperSlide><img src={img3} className="w-full h-[200px] md:h-[300px] lg:h-[400px] object-cover rounded-lg" /></SwiperSlide>
+                    <SwiperSlide><img src={img4} className="w-full h-[200px] md:h-[300px] lg:h-[400px] object-cover rounded-lg " /></SwiperSlide>
 
                 </Swiper>
 

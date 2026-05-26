@@ -17,10 +17,10 @@ export default function ProductSlider({ items }) {
     >
       {items?.map((img, index) => (
         <SwiperSlide key={index}>
-          <div className="h-80 flex items-center justify-center bg-white">
+          <div className="h-72 md:h-80 flex items-center justify-center bg-white ">
             <img
               src={img}
-              className="max-h-full max-w-full object-contain"
+              className="w-full h-full object-contain translate-y-2 md:translate-y-7"
             />
           </div>
         </SwiperSlide>
